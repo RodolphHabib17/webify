@@ -1,40 +1,27 @@
-
-import {
-  Injectable,
-  OnModuleDestroy,
-  OnModuleInit,
-} from '@nestjs/common';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client.js';
-
-function createPrismaAdapter() {
-  const connectionString = process.env.DATABASE_URL;
-
-  if (!connectionString) {
-    throw new Error('DATABASE_URL environment variable is not configured.');
-  }
-
-  return new PrismaPg({ connectionString });
-}
 
 @Injectable()
 export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
-  constructor() {
-    super({
-      adapter: createPrismaAdapter(),
-    });
+  constructor(configService: ConfigService) {
+    const connectionString =
+      configService.getOrThrow<string>('DATABASE_URL');
+
+    const adapter = new PrismaPg({ connectionString });
+
+    super({ adapter });
   }
 
   async onModuleInit() {
     await this.$connect();
-    console.log('Webify database connected successfully.');
   }
 
   async onModuleDestroy() {
     await this.$disconnect();
-    console.log('Webify database connection closed.');
   }
 }

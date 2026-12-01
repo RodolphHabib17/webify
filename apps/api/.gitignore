@@ -1,5 +1,11 @@
 node_modules
+dist
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Generated Prisma Client
 /src/generated/prisma
 /generated/
-dist

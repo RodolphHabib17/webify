@@ -10,11 +10,17 @@
     "dev": "pnpm --parallel --filter './apps/*' dev",
     "build": "pnpm --recursive --if-present build",
     "lint": "pnpm --recursive --if-present lint",
+    "typecheck": "pnpm --recursive --if-present typecheck",
     "test": "pnpm --recursive --if-present test",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "test:coverage": "pnpm --filter web test:coverage && pnpm --filter api test:cov",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,json,css,scss,mjs,cjs}\" \"packages/**/*.{ts,tsx,js,jsx,json,css,scss,mjs,cjs}\" \"*.{json,yaml,yml,ts,mjs,cjs}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,json,css,scss,mjs,cjs}\" \"packages/**/*.{ts,tsx,js,jsx,json,css,scss,mjs,cjs}\" \"*.{json,yaml,yml,ts,mjs,cjs}\"",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:install": "playwright install chromium"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "prettier": "^3.6.2"
   }
 }

@@ -15,6 +15,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
           .valid('development', 'production', 'test')
           .default('development'),
         PORT: Joi.number().port().default(4000),
+        CORS_ORIGIN: Joi.string().uri().default('http://localhost:3000'),
         DATABASE_URL: Joi.string()
           .uri({ scheme: ['postgres', 'postgresql'] })
           .required(),

@@ -1,4 +1,3 @@
-
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from './prisma/prisma.service.js';
 
@@ -8,6 +7,15 @@ export class AppService {
 
   getHello(): string {
     return 'Hello World!';
+  }
+
+  getHealth() {
+    return {
+      status: 'ok',
+      service: 'webify-api',
+      message: 'Webify API is running successfully.',
+      timestamp: new Date().toISOString(),
+    };
   }
 
   async getDatabaseHealth() {

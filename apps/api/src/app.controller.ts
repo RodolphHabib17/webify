@@ -1,3 +1,4 @@
+
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service.js';
 
@@ -8,5 +9,10 @@ export class AppController {
   @Get()
   getHello(): string {
     return this.appService.getHello();
+  }
+
+  @Get('health/database')
+  getDatabaseHealth() {
+    return this.appService.getDatabaseHealth();
   }
 }

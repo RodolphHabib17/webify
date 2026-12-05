@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Webify',
-  description: 'Build. Customize. Launch.',
+  title: "Webify",
+  description: "Build. Customize. Launch.",
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

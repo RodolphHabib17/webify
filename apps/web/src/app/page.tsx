@@ -1,4 +1,4 @@
-import ApiStatus from '@/components/ApiStatus';
+import ApiStatus from "@/components/ApiStatus";
 
 export default function Home() {
   return (

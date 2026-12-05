@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { api, ApiError } from '@/lib/api';
+import { useEffect, useState } from "react";
+import { api, ApiError } from "@/lib/api";
 
 interface HealthResponse {
   status: string;
@@ -11,13 +11,13 @@ interface HealthResponse {
 }
 
 type ConnectionState =
-  | { status: 'loading' }
-  | { status: 'success'; data: HealthResponse }
-  | { status: 'error'; message: string };
+  | { status: "loading" }
+  | { status: "success"; data: HealthResponse }
+  | { status: "error"; message: string };
 
 export default function ApiStatus() {
   const [connection, setConnection] = useState<ConnectionState>({
-    status: 'loading',
+    status: "loading",
   });
 
   useEffect(() => {
@@ -25,21 +25,21 @@ export default function ApiStatus() {
 
     async function checkConnection() {
       try {
-        const data = await api.get<HealthResponse>('/health');
+        const data = await api.get<HealthResponse>("/health");
 
         if (active) {
-          setConnection({ status: 'success', data });
+          setConnection({ status: "success", data });
         }
       } catch (error) {
         if (active) {
           setConnection({
-            status: 'error',
+            status: "error",
             message:
               error instanceof ApiError
                 ? `API error (${error.status}): ${error.message}`
                 : error instanceof Error
                   ? error.message
-                  : 'An unexpected error occurred.',
+                  : "An unexpected error occurred.",
           });
         }
       }
@@ -58,13 +58,13 @@ export default function ApiStatus() {
         Backend Connection
       </h2>
 
-      {connection.status === 'loading' && (
+      {connection.status === "loading" && (
         <p className="mt-3 text-sm text-zinc-500">
           Connecting to Webify API...
         </p>
       )}
 
-      {connection.status === 'success' && (
+      {connection.status === "success" && (
         <div className="mt-4 space-y-2">
           <p className="text-sm font-medium text-green-600">
             Connected successfully
@@ -81,11 +81,9 @@ export default function ApiStatus() {
         </div>
       )}
 
-      {connection.status === 'error' && (
+      {connection.status === "error" && (
         <div className="mt-4 space-y-2">
-          <p className="text-sm font-medium text-red-600">
-            Connection failed
-          </p>
+          <p className="text-sm font-medium text-red-600">Connection failed</p>
           <p className="text-sm text-zinc-600 dark:text-zinc-300">
             {connection.message}
           </p>
